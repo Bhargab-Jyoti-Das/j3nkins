@@ -1,0 +1,21 @@
+---
+
+services:
+    jenkins:
+        container_name: jenkins
+        image: jenkins/jenkins
+        ports:
+            - "8080:8080"
+        volumes: 
+            - "$PWD/jenkins_home:/opt/jenkins_home"
+        networks: 
+            - net
+    remote_host:
+        container_name: remote-host
+        image: remote-host
+        build:
+            context: opensshserver
+        networks:
+            - net
+networks:
+    net:
