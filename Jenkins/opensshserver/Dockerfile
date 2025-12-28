@@ -2,10 +2,29 @@ FROM ubuntu:22.04
 
 ENV DEBIAN_FRONTEND=noninteractive
 
-# Install OpenSSH Server
+
+# Install base packages, OpenSSH, MySQL client, AWS CLI deps
 RUN apt-get update && \
-    apt-get install -y openssh-server sudo && \
-    mkdir /var/run/sshd
+    apt-get install -y \
+        openssh-server \
+        sudo \
+        curl \
+        unzip \
+        ca-certificates \
+        mysql-client && \
+    mkdir -p /var/run/sshd && \
+    rm -rf /var/lib/apt/lists/*
+
+# Install AWS CLI v2
+RUN curl "https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip" -o "/tmp/awscliv2.zip" && \
+    unzip /tmp/awscliv2.zip -d /tmp && \
+    /tmp/aws/install && \
+    rm -rf /tmp/aws /tmp/awscliv2.zip
+    
+# # Install OpenSSH Server
+# RUN apt-get update && \
+#     apt-get install -y openssh-server sudo && \
+#     mkdir /var/run/sshd
 
 # Create SSH user
 RUN useradd -m -s /bin/bash remote_user && \

@@ -17,5 +17,14 @@ services:
             context: opensshserver
         networks:
             - net
+    db:
+        container_name: mysqldb
+        image: mysql:9.5
+        environment:
+            MYSQL_ROOT_PASSWORD: 1234
+        volumes: 
+            - "$PWD/database:/var/lib/mysql"
+        networks:
+            - net
 networks:
     net:
